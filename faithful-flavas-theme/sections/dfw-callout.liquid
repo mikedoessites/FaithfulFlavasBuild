@@ -1,0 +1,204 @@
+<style>
+  .dfw-callout {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .dfw-callout__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .dfw-callout__inner { grid-template-columns: 1fr 1fr; }
+  }
+  .dfw-callout__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-gold);
+    color: var(--color-base);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    margin-bottom: var(--space-4);
+  }
+  .dfw-callout h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    margin-bottom: var(--space-4);
+  }
+  .dfw-callout p {
+    color: var(--color-base-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: var(--space-5);
+  }
+  .dfw-callout__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .dfw-callout__step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .dfw-callout__step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-base);
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dfw-callout__step-text strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .dfw-callout__step-text span {
+    font-size: 0.875rem;
+    color: var(--color-base-muted);
+  }
+  .dfw-callout__image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    box-shadow: var(--shadow-card-hover);
+  }
+  .dfw-callout__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<section class="dfw-callout section-padding" aria-labelledby="dfw-heading">
+  <div class="container">
+    <div class="dfw-callout__inner">
+
+      <div data-animate>
+        <div class="dfw-callout__badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ section.settings.badge | default: 'DFW Metroplex Only' }}
+        </div>
+        <h2 id="dfw-heading">{{ section.settings.heading | default: 'Fresh meal prep, delivered to your door — DFW only.' }}</h2>
+        <p>{{ section.settings.body | default: "Our fresh meal prep and cold-pressed juices are made with the same love as everything else — but these are made-to-order and available exclusively to the Dallas–Fort Worth metroplex. If you're in the area, you're in luck." }}</p>
+
+        <div class="dfw-callout__steps">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'step' -%}
+              <div class="dfw-callout__step" {{ block.shopify_attributes }}>
+                <div class="dfw-callout__step-num">{{ forloop.index }}</div>
+                <div class="dfw-callout__step-text">
+                  <strong>{{ block.settings.title }}</strong>
+                  <span>{{ block.settings.description }}</span>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <a href="{{ section.settings.cta_url | default: '/collections/meal-prep-dfw-metroplex-only' }}" class="btn btn-secondary" style="margin-top: var(--space-6);">
+          {{ section.settings.cta_text | default: 'Order DFW Meal Prep' }}
+        </a>
+      </div>
+
+      <div class="dfw-callout__image" data-animate="scale" data-delay="200">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 900 }}"
+            alt="{{ section.settings.image.alt | default: 'DFW Meal Prep from Faithful Flavas' }}"
+            width="900"
+            height="675"
+            loading="lazy"
+          >
+        {%- else -%}
+          <img src="https://placehold.co/900x675/2B1D1A/D99A2B?text=DFW+Meal+Prep" alt="DFW Meal Prep" width="900" height="675">
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DFW callout",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge text",
+      "default": "DFW Metroplex Only"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fresh meal prep, delivered to your door — DFW only."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "Order DFW Meal Prep"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "How-to step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Browse the menu"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Step description",
+          "default": "See what's available this week."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DFW callout",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Browse the menu", "description": "Choose your meals and juices from our weekly selection." } },
+        { "type": "step", "settings": { "title": "Place your order", "description": "Order online — we'll confirm pickup or delivery details." } },
+        { "type": "step", "settings": { "title": "Eat well", "description": "Receive fresh, flavorful meals ready to fuel your week." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

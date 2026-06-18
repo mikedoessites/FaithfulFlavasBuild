@@ -1,0 +1,234 @@
+<style>
+  .collection-header {
+    background: var(--color-base);
+    padding: var(--space-9) 0 var(--space-8);
+    position: relative;
+    overflow: hidden;
+  }
+  .collection-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 100% at 0% 50%, rgba(217,154,43,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 100% 50%, rgba(59,90,58,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .collection-header__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .collection-header__title {
+    color: var(--color-cream);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+  .collection-header__desc {
+    color: rgba(247,241,230,0.7);
+    max-width: 580px;
+    font-size: 1rem;
+  }
+  .collection-header__count {
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .collection-local-banner {
+    background: var(--color-gold);
+    color: var(--color-base);
+    padding: var(--space-4) 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .collection-local-banner p { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .collection-toolbar {
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+  .collection-sort {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: 0.875rem;
+  }
+  .collection-sort label { font-weight: 500; color: var(--color-base-muted); }
+  .collection-sort select {
+    padding: 8px 12px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-base);
+    font-size: 0.875rem;
+    cursor: pointer;
+    outline: none;
+  }
+  .collection-sort select:focus { border-color: var(--color-gold); }
+  .collection-grid {
+    padding-block: var(--space-7);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+  @media (min-width: 768px) {
+    .collection-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1200px) {
+    .collection-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .collection-grid { grid-template-columns: 1fr; }
+  }
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-9);
+  }
+  .pagination a, .pagination span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1.5px solid var(--color-border);
+    transition: all var(--transition);
+  }
+  .pagination a:hover { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-base); }
+  .pagination .current { background: var(--color-base); border-color: var(--color-base); color: var(--color-cream); }
+  .empty-state {
+    text-align: center;
+    padding: var(--space-9) 0;
+  }
+</style>
+
+{%- assign is_local_collection = false -%}
+{%- if collection.handle contains 'meal-prep' or collection.handle contains 'dfw' or collection.handle contains 'juice' -%}
+  {%- assign is_local_collection = true -%}
+{%- endif -%}
+
+<div class="collection-header">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="container">
+    <div class="collection-header__inner">
+      <nav aria-label="Breadcrumb" style="font-size:0.8rem; color: rgba(247,241,230,0.5);">
+        <a href="/" style="color:inherit; transition: color var(--transition);" onmouseover="this.style.color='var(--color-gold)'" onmouseout="this.style.color='rgba(247,241,230,0.5)'">Home</a>
+        <span style="margin-inline: 6px;">/</span>
+        <span style="color: rgba(247,241,230,0.8);">{{ collection.title }}</span>
+      </nav>
+      <h1 class="collection-header__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-header__desc">{{ collection.description }}</div>
+      {%- endif -%}
+      <p class="collection-header__count">{{ collection.products_count }} products</p>
+    </div>
+  </div>
+</div>
+
+{%- if is_local_collection -%}
+  <div class="collection-local-banner">
+    <div class="container">
+      <p>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        These products are available for the <strong>DFW metroplex only.</strong> Order online — we'll confirm delivery or pickup with you.
+      </p>
+    </div>
+  </div>
+{%- endif -%}
+
+<div class="container">
+  <div class="collection-toolbar">
+    <p style="font-size:0.875rem; color: var(--color-base-muted);">Showing {{ collection.products_count }} products</p>
+    <div class="collection-sort">
+      <label for="sort-by">Sort by:</label>
+      <select name="sort_by" id="sort-by" onchange="window.location.search='?sort_by='+this.value">
+        <option value="manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>Featured</option>
+        <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Best selling</option>
+        <option value="title-ascending" {% if collection.sort_by == 'title-ascending' %}selected{% endif %}>A–Z</option>
+        <option value="title-descending" {% if collection.sort_by == 'title-descending' %}selected{% endif %}>Z–A</option>
+        <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+        <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+      </select>
+    </div>
+  </div>
+
+  {%- if collection.products.size > 0 -%}
+    <div class="collection-grid">
+      {%- for product in collection.products -%}
+        <div class="product-card" data-animate data-delay="{{ forloop.index | times: 60 }}">
+          <a href="{{ product.url }}" class="product-card__image-wrap" aria-label="View {{ product.title }}">
+            {%- if product.featured_image -%}
+              <img
+                src="{{ product.featured_image | image_url: width: 600 }}"
+                alt="{{ product.featured_image.alt | default: product.title }}"
+                width="600"
+                height="600"
+                loading="lazy"
+              >
+            {%- else -%}
+              <img src="https://placehold.co/600x600/EFE8D8/2B1D1A?text={{ product.title | url_encode }}" alt="{{ product.title }}" width="600" height="600">
+            {%- endif -%}
+            {%- if product.compare_at_price > product.price -%}
+              <span class="product-card__badge">Sale</span>
+            {%- endif -%}
+            {%- if is_local_collection -%}
+              <span class="product-card__badge product-card__badge--local">DFW Only</span>
+            {%- endif -%}
+          </a>
+          <div class="product-card__body">
+            <p class="product-card__title">
+              <a href="{{ product.url }}" style="color:inherit;">{{ product.title }}</a>
+            </p>
+            <p class="product-card__price">{{ product.price | money }}</p>
+            <a href="{{ product.url }}" class="btn btn-secondary" style="width:100%;justify-content:center;font-size:0.85rem;padding:10px 20px;">
+              View Product
+            </a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div class="pagination">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" aria-label="Previous page">&larr;</a>
+        {%- endif -%}
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {%- else -%}
+            <span class="current">{{ part.title }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" aria-label="Next page">&rarr;</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  {%- else -%}
+    <div class="empty-state">
+      <h2>No products found</h2>
+      <p style="color: var(--color-base-muted); margin-top: var(--space-4);">Check back soon — we're always cooking up something new.</p>
+      <a href="/collections/all" class="btn btn-primary" style="margin-top: var(--space-6);">Shop All Products</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection template",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+<div class="announcement-bar" role="banner" aria-label="Announcement">
+  <p>
+    {{ section.settings.text }}
+    {%- if section.settings.link_text != blank and section.settings.link_url != blank -%}
+      &nbsp;&mdash;&nbsp;<a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+    {%- endif -%}
+  </p>
+  <button class="announcement-bar__close" aria-label="Dismiss announcement" style="
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(247,241,230,0.7);
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 4px;
+  ">&#x2715;</button>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "Free shipping on orders over $50 · Meal prep available DFW-area only"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ]
+}
+{% endschema %}

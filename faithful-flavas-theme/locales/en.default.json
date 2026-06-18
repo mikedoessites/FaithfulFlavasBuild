@@ -1,0 +1,27 @@
+{
+  "general": {
+    "shopify_challenge": {
+      "authenticate": "Authenticate your account"
+    }
+  },
+  "password_page": {
+    "login_form_heading": "Enter store password",
+    "login_form_password_label": "Password",
+    "login_form_password_placeholder": "Password",
+    "login_form_submit": "Enter",
+    "storefront_password_incorrect": "Incorrect password",
+    "powered_by_shopify_html": "This shop will be powered by {{ shopify }}"
+  },
+  "product": {
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "unavailable": "Unavailable",
+    "quantity": "Quantity"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "checkout": "Checkout",
+    "remove": "Remove"
+  }
+}

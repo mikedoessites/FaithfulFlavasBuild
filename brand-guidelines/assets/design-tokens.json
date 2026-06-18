@@ -1,0 +1,101 @@
+{
+  "brand": "Faithful Flavas",
+  "version": "1.0.0",
+  "updated": "2026-06-14",
+  "colors": {
+    "primary": {
+      "base": "#2B1D1A",
+      "dark": "#1A110F",
+      "muted": "#5C4036"
+    },
+    "accent": {
+      "gold": "#D99A2B",
+      "goldLight": "#F0C46A",
+      "goldDark": "#A87520"
+    },
+    "secondary": {
+      "green": "#3B5A3A",
+      "greenLight": "#5A7D59"
+    },
+    "neutral": {
+      "cream": "#F7F1E6",
+      "creamAlt": "#EFE8D8",
+      "border": "rgba(43,29,26,0.15)"
+    },
+    "semantic": {
+      "success": "#3B5A3A",
+      "error": "#C0392B",
+      "warning": "#D99A2B",
+      "info": "#5A7D59"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "display": "Playfair Display",
+      "body": "DM Sans"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    },
+    "scale": {
+      "display": "clamp(3rem,7vw,5.5rem)",
+      "h1": "clamp(2.4rem,5vw,4rem)",
+      "h2": "clamp(1.8rem,3.5vw,2.75rem)",
+      "h3": "clamp(1.3rem,2.5vw,1.75rem)",
+      "h4": "1.2rem",
+      "bodyLarge": "1.1rem",
+      "body": "1rem",
+      "bodySmall": "0.875rem",
+      "eyebrow": "0.75rem",
+      "caption": "0.75rem"
+    }
+  },
+  "spacing": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "24px",
+    "6": "32px",
+    "7": "48px",
+    "8": "64px",
+    "9": "96px",
+    "10": "128px"
+  },
+  "radius": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "16px",
+    "xl": "20px",
+    "pill": "100px"
+  },
+  "shadows": {
+    "card": "0 2px 8px rgba(43,29,26,0.08), 0 8px 32px rgba(43,29,26,0.06)",
+    "cardHover": "0 4px 16px rgba(43,29,26,0.12), 0 16px 48px rgba(43,29,26,0.10)",
+    "gold": "0 4px 24px rgba(217,154,43,0.25)"
+  },
+  "voice": {
+    "traits": ["Soulful", "Heritage-driven", "Warm", "Purposeful", "Health-forward"],
+    "tagline": "Flava with purpose.",
+    "ctas": {
+      "primary": "Get the Flava",
+      "newsletter": "Stay in the Flava",
+      "story": "Read the Full Story",
+      "local": "Order DFW Meal Prep"
+    },
+    "prohibited": ["healthy", "premium", "artisan", "revolutionary", "low sodium", "seamless", "leverage"]
+  },
+  "logo": {
+    "wordmark": "Faithful Flavas",
+    "wordmarkFont": "Playfair Display",
+    "wordmarkWeight": 800,
+    "wordmarkTracking": "-0.02em",
+    "minWidthDigital": "120px",
+    "minWidthPrint": "30mm"
+  }
+}

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faithful Flavas — Flava with Purpose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F1E6;
+  --bg-alt: #EFE8D8;
+  --base: #2B1D1A;
+  --base-muted: #5C4036;
+  --gold: #D99A2B;
+  --gold-light: #F0C46A;
+  --gold-dark: #A87520;
+  --green: #3B5A3A;
+  --cream: #F7F1E6;
+  --display: 'Playfair Display', Georgia, serif;
+  --body: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--base);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ANNOUNCEMENT */
+.ann{background:var(--base);color:rgba(247,241,230,.85);text-align:center;padding:10px 24px;font-size:.78rem;font-weight:500;letter-spacing:.04em;position:relative}
+.ann a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(247,241,230,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(43,29,26,.1);box-shadow:0 2px 20px rgba(43,29,26,.07)}
+.header-inner{max-width:1280px;margin:auto;padding:14px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-family:var(--display);font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--base)}
+nav{display:flex;gap:28px}
+nav a{font-size:.83rem;font-weight:500;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .25s,color .25s}
+nav a:hover{border-color:var(--gold)}
+.header-icons{display:flex;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.icon-btn:hover{background:var(--bg-alt)}
+.cart-badge{position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--base);font-size:.6rem;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--base);padding:140px 0 100px}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:.5}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(43,29,26,.88) 0%,rgba(43,29,26,.55) 55%,rgba(43,29,26,.25) 100%)}
+.hero-radial{position:absolute;inset:0;background:radial-gradient(ellipse 55% 80% at 15% 60%,rgba(217,154,43,.13) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 85% 20%,rgba(59,90,58,.1) 0%,transparent 65%);pointer-events:none;z-index:1}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px}
+.hero-content{position:relative;z-index:2;width:100%;max-width:680px;padding:0 64px 0 max(64px,8vw)}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow::before{content:'';display:block;width:30px;height:2px;background:var(--gold)}
+.hero h1{font-family:var(--display);font-size:clamp(2.8rem,5.5vw,4.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--cream);margin-bottom:22px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:1.1rem;line-height:1.8;color:rgba(247,241,230,.8);margin-bottom:42px;max-width:560px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:100px;font-size:.88rem;font-weight:700;letter-spacing:.02em;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--base);box-shadow:0 4px 20px rgba(217,154,43,.3)}
+.btn-gold:hover{background:var(--gold-dark);box-shadow:0 8px 32px rgba(217,154,43,.45)}
+.btn-outline-cream{background:transparent;color:var(--cream);border:2px solid rgba(247,241,230,.45)}
+.btn-outline-cream:hover{background:rgba(247,241,230,.1);border-color:var(--cream)}
+.btn-dark{background:var(--base);color:var(--cream)}
+.btn-dark:hover{background:#3d2a26;box-shadow:0 4px 16px rgba(43,29,26,.3)}
+.btn-outline{background:transparent;color:var(--base);border:2px solid var(--base)}
+.btn-outline:hover{background:var(--base);color:var(--cream)}
+.btn-lg{padding:17px 36px;font-size:.97rem}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(247,241,230,.35);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,rgba(247,241,230,.4),transparent);animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(.7)}}
+
+/* SECTION COMMON */
+.section{padding:96px 0}
+.container{max-width:1280px;margin:auto;padding:0 64px}
+.sec-header{text-align:center;max-width:580px;margin:0 auto 64px}
+.sec-header h2{font-family:var(--display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+.sec-header .eyebrow{justify-content:center}
+.divider{width:56px;height:3px;background:var(--gold);border-radius:2px;margin:18px auto}
+.sec-sub{color:var(--base-muted);font-size:.98rem;margin-top:14px;line-height:1.7}
+
+/* FEATURED PRODUCT */
+.fp{background:var(--bg-alt);position:relative;overflow:hidden}
+.fp-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.fp-img{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 24px 80px rgba(43,29,26,.15)}
+.fp-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.fp-img:hover img{transform:scale(1.04)}
+.fp-tag{position:absolute;top:18px;right:18px;background:var(--gold);color:var(--base);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:100px}
+.fp-content{display:flex;flex-direction:column;gap:20px}
+.fp-title{font-family:var(--display);font-size:clamp(2rem,3.5vw,2.9rem);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.fp-price{font-size:1.5rem;font-weight:700;color:var(--gold-dark)}
+.fp-desc{font-size:.97rem;line-height:1.8;color:var(--base-muted)}
+.perks{display:flex;flex-direction:column;gap:10px}
+.perk{display:flex;align-items:center;gap:12px;font-size:.88rem;font-weight:500}
+.perk-dot{width:20px;height:20px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.perk-dot svg{color:#fff}
+.fp-btns{display:flex;gap:14px}
+.fp-accent{position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(217,154,43,.07) 0%,transparent 70%);pointer-events:none}
+
+/* OUR STORY */
+.story{background:var(--base);position:relative;overflow:hidden;padding-top:112px}
+.story::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--green))}
+.story-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-imgs{position:relative;min-height:540px}
+.story-primary{border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 32px 80px rgba(0,0,0,.4)}
+.story-primary img{width:100%;height:100%;object-fit:cover;object-position:top}
+.story-secondary{position:absolute;bottom:-28px;right:-20px;width:52%;border-radius:16px;overflow:hidden;aspect-ratio:1/1;border:4px solid var(--base);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.story-secondary img{width:100%;height:100%;object-fit:cover}
+.story-accent{position:absolute;top:-16px;left:-16px;width:80px;height:80px;border:2.5px solid var(--gold);border-radius:10px;opacity:.25}
+.story-content{display:flex;flex-direction:column;gap:20px}
+.story-content h2{font-family:var(--display);font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;color:var(--cream);line-height:1.1;letter-spacing:-.02em}
+.story-content h2 em{color:var(--gold);font-style:italic}
+.story-p{font-size:.97rem;line-height:1.82;color:rgba(247,241,230,.72)}
+.story-p strong{color:var(--gold);font-weight:600}
+.story-quote{border-left:3px solid var(--gold);padding-left:22px;margin:4px 0}
+.story-quote p{font-family:var(--display);font-size:1.15rem;font-style:italic;color:rgba(247,241,230,.9);line-height:1.6}
+.story-quote cite{display:block;font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.09em;text-transform:uppercase;margin-top:8px}
+
+/* CATEGORIES */
+.cats{background:var(--cream);padding-bottom:112px}
+.cats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.cat-card{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease);box-shadow:0 4px 16px rgba(43,29,26,.1)}
+.cat-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(43,29,26,.18)}
+.cat-bg{position:absolute;inset:0}
+.cat-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s var(--ease)}
+.cat-card:hover .cat-bg img{transform:scale(1.08)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(43,29,26,.88) 0%,rgba(43,29,26,.2) 55%,transparent 100%)}
+.cat-badge{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--base);font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:4px 9px;border-radius:100px;z-index:2}
+.cat-info{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:1}
+.cat-name{font-family:var(--display);font-size:.97rem;font-weight:700;color:var(--cream);line-height:1.25;margin-bottom:5px}
+.cat-cta{font-size:.7rem;font-weight:700;color:var(--gold);letter-spacing:.07em;text-transform:uppercase}
+.cat-cta::after{content:' →';transition:margin .2s}
+.cat-card:hover .cat-cta::after{margin-left:4px}
+
+/* PRODUCT GRID */
+.pg{background:var(--bg)}
+.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.pcard{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 8px rgba(43,29,26,.07),0 8px 28px rgba(43,29,26,.05);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 6px 20px rgba(43,29,26,.13),0 20px 60px rgba(43,29,26,.1)}
+.pcard-img{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--bg-alt)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pcard-body{padding:20px}
+.pcard-name{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.pcard-price{font-size:.88rem;font-weight:700;color:var(--gold-dark);margin-bottom:16px}
+.pcard-btn{display:block;width:100%;text-align:center;padding:10px 16px;background:transparent;color:var(--base);border:2px solid var(--base);border-radius:100px;font-size:.83rem;font-weight:700;transition:background .2s,color .2s,transform .2s}
+.pcard-btn:hover{background:var(--base);color:var(--cream);transform:translateY(-1px)}
+.pg-footer{text-align:center}
+
+/* NO SALT */
+.nosalt{background:var(--green);position:relative;overflow:hidden}
+.nosalt::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 110% 50%,rgba(43,29,26,.3) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at -10% 50%,rgba(217,154,43,.12) 0%,transparent 60%);pointer-events:none}
+.nosalt-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.nosalt-content{display:flex;flex-direction:column;gap:20px}
+.nosalt-content h2{font-family:var(--display);font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;color:var(--cream);line-height:1.1;letter-spacing:-.02em}
+.nosalt-content h2 em{color:var(--gold);font-style:italic}
+.nosalt-p{color:rgba(247,241,230,.78);font-size:.97rem;line-height:1.8}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pillar{background:rgba(247,241,230,.07);border:1px solid rgba(247,241,230,.14);border-radius:12px;padding:20px;transition:background .25s}
+.pillar:hover{background:rgba(247,241,230,.11)}
+.pillar-icon{width:44px;height:44px;background:rgba(217,154,43,.15);border:1px solid rgba(217,154,43,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold-light);margin-bottom:12px}
+.pillar-title{font-family:var(--display);font-size:.95rem;font-weight:700;color:var(--cream);margin-bottom:5px}
+.pillar-desc{font-size:.8rem;line-height:1.6;color:rgba(247,241,230,.6)}
+.nosalt-visual{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.nosalt-visual img{width:100%;height:100%;object-fit:cover}
+.nosalt-visual-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,90,58,.4) 0%,transparent 60%);mix-blend-mode:multiply}
+.nosalt-stat{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(43,29,26,.85);backdrop-filter:blur(8px);border-radius:12px;padding:16px 20px;border:1px solid rgba(217,154,43,.2)}
+.stat-num{font-family:var(--display);font-size:2.4rem;font-weight:800;color:var(--gold);line-height:1}
+.stat-label{font-size:.78rem;color:rgba(247,241,230,.65);margin-top:4px}
+
+/* DFW */
+.dfw{background:var(--bg-alt);border-top:1px solid rgba(43,29,26,.12);border-bottom:1px solid rgba(43,29,26,.12)}
+.dfw-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.dfw-badge{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--base);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 15px;border-radius:100px;margin-bottom:18px}
+.dfw h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;line-height:1.15}
+.dfw-p{color:var(--base-muted);font-size:.97rem;line-height:1.75;margin-bottom:24px}
+.steps{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
+.step{display:flex;align-items:flex-start;gap:16px}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--base);color:var(--gold);font-family:var(--display);font-weight:800;font-size:.97rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.step-desc{font-size:.83rem;color:var(--base-muted)}
+.dfw-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 12px 48px rgba(43,29,26,.15)}
+.dfw-img img{width:100%;height:100%;object-fit:cover}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--base);position:relative;overflow:hidden}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:rgba(247,241,230,.05);border:1px solid rgba(247,241,230,.1);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:background .25s,border-color .25s}
+.tcard:hover{background:rgba(247,241,230,.08);border-color:rgba(217,154,43,.3)}
+.stars{color:var(--gold);letter-spacing:1px;font-size:.85rem}
+.tquote{font-family:var(--display);font-size:.97rem;font-style:italic;line-height:1.65;color:rgba(247,241,230,.85);flex:1}
+.tquote::before{content:'\201C'}
+.tquote::after{content:'\201D'}
+.tauthor{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(247,241,230,.1)}
+.tavatar{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:var(--base);font-size:.88rem;flex-shrink:0}
+.tname{font-weight:700;font-size:.83rem;color:var(--cream)}
+.tloc{font-size:.72rem;color:rgba(247,241,230,.45)}
+
+/* EMAIL SIGNUP */
+.signup{background:var(--gold);position:relative;overflow:hidden}
+.signup::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 120% at 5% 50%,rgba(43,29,26,.14) 0%,transparent 70%),radial-gradient(ellipse 40% 80% at 95% 50%,rgba(59,90,58,.1) 0%,transparent 60%);pointer-events:none}
+.signup-inner{text-align:center;max-width:600px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px}
+.signup h2{font-family:var(--display);font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:800;color:var(--base);letter-spacing:-.02em}
+.signup-sub{color:rgba(43,29,26,.72);font-size:.97rem}
+.email-form{display:flex;gap:10px;width:100%;max-width:460px}
+.email-form input{flex:1;padding:14px 18px;border-radius:100px;border:2px solid rgba(43,29,26,.15);background:rgba(247,241,230,.95);color:var(--base);font-size:.88rem;outline:none;font-family:var(--body);transition:border-color .2s}
+.email-form input:focus{border-color:var(--base)}
+.email-form input::placeholder{color:rgba(43,29,26,.4)}
+.email-form button{padding:14px 26px;border-radius:100px;background:var(--base);color:var(--cream);font-weight:700;font-size:.88rem;border:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s;font-family:var(--body)}
+.email-form button:hover{background:#3d2a26;transform:translateY(-1px)}
+.fine{font-size:.72rem;color:rgba(43,29,26,.45)}
+
+/* FOOTER */
+.footer{background:var(--base);padding:80px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;margin-bottom:56px}
+.footer-logo{font-family:var(--display);font-size:1.45rem;font-weight:800;color:var(--cream);letter-spacing:-.02em;margin-bottom:14px}
+.footer-tag{font-size:.85rem;color:rgba(247,241,230,.55);line-height:1.65;margin-bottom:16px}
+.socials{display:flex;gap:10px}
+.social-btn{width:34px;height:34px;border-radius:8px;border:1px solid rgba(247,241,230,.18);display:flex;align-items:center;justify-content:center;color:rgba(247,241,230,.6);transition:background .2s,color .2s,border-color .2s}
+.social-btn:hover{background:var(--gold);color:var(--base);border-color:var(--gold)}
+.fcol-title{font-family:var(--display);font-size:.97rem;font-weight:700;color:var(--cream);margin-bottom:16px}
+.flinks{display:flex;flex-direction:column;gap:8px}
+.flinks a{font-size:.83rem;color:rgba(247,241,230,.55);transition:color .2s}
+.flinks a:hover{color:var(--gold)}
+.fnews-form{display:flex;gap:8px;margin-top:16px}
+.fnews-form input{flex:1;padding:10px 14px;border-radius:8px;border:1px solid rgba(247,241,230,.18);background:rgba(247,241,230,.07);color:var(--cream);font-size:.83rem;outline:none;font-family:var(--body)}
+.fnews-form input::placeholder{color:rgba(247,241,230,.35)}
+.fnews-form button{padding:10px 14px;background:var(--gold);color:var(--base);border-radius:8px;font-weight:700;font-size:.83rem;border:none;cursor:pointer;font-family:var(--body)}
+.footer-note{font-size:.78rem;color:rgba(247,241,230,.35);margin-bottom:4px}
+.footer-bottom{padding-top:20px;border-top:1px solid rgba(247,241,230,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:.76rem;color:rgba(247,241,230,.35)}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="ann">
+  Free shipping on orders over $50 &nbsp;·&nbsp; <a href="#">Meal prep available DFW-area only</a>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">Faithful Flavas</a>
+    <nav>
+      <a href="#">No-Salt Seasonings</a>
+      <a href="#">DFW Meal Prep & Juices</a>
+      <a href="#">Apparel</a>
+      <a href="#">Books</a>
+      <a href="#">Book an Experience</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="header-icons">
+      <a href="#" class="icon-btn" aria-label="Search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </a>
+      <a href="#" class="icon-btn" aria-label="Account">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="#" class="icon-btn cart-badge" aria-label="Cart">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge">2</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="Owners.webp" alt="Faith and Kenya — Faithful Flavas">
+  </div>
+  <div class="hero-radial"></div>
+  <div class="grain"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Family · Heritage · Flava</div>
+    <h1>Flava with <em>purpose.</em><br>Seasoning with soul.</h1>
+    <p class="hero-sub">Born from a family legacy of herbalism and love, our All-Purpose No-Salt Seasonings bring heritage, health, and deep flava to every meal you make.</p>
+    <div class="ctas">
+      <a href="#" class="btn btn-gold btn-lg">Shop Seasonings</a>
+      <a href="#story" class="btn btn-outline-cream btn-lg">Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCT -->
+<section class="fp section">
+  <div class="fp-accent"></div>
+  <div class="grain"></div>
+  <div class="container">
+    <div class="fp-inner">
+      <div class="fp-img">
+        <img src="All Purpose Seasoning.webp" alt="All Purpose Seasoning">
+        <span class="fp-tag">Hero Product</span>
+      </div>
+      <div class="fp-content">
+        <div class="eyebrow" style="color:var(--gold)">Our Signature Blend</div>
+        <h2 class="fp-title">All Purpose Seasoning</h2>
+        <div class="fp-price">$12.99 USD</div>
+        <p class="fp-desc">Our grandfather's herbalist wisdom meets Kenya's love of cooking — no salt, all flava. Crafted with carefully chosen herbs and spices, this all-purpose blend works on everything: proteins, vegetables, grains, soups, and more.</p>
+        <div class="perks">
+          <div class="perk">
+            <div class="perk-dot"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 2 4 8 1 5"/></svg></div>
+            No added salt — full, bold flavor
+          </div>
+          <div class="perk">
+            <div class="perk-dot"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 2 4 8 1 5"/></svg></div>
+            Herbalist-inspired, family-crafted
+          </div>
+          <div class="perk">
+            <div class="perk-dot"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 2 4 8 1 5"/></svg></div>
+            Works on everything — meats, veg, grains
+          </div>
+          <div class="perk">
+            <div class="perk-dot"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 2 4 8 1 5"/></svg></div>
+            Free from artificial additives
+          </div>
+        </div>
+        <div class="fp-btns">
+          <a href="#" class="btn btn-gold btn-lg">Get the Flava</a>
+          <a href="#" class="btn btn-outline">See All Seasonings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="story section" id="story">
+  <div class="grain"></div>
+  <div class="container">
+    <div class="story-inner">
+      <div class="story-imgs">
+        <div class="story-accent"></div>
+        <div class="story-primary">
+          <img src="Owners.webp" alt="Faith and Kenya">
+        </div>
+        <div class="story-secondary">
+          <img src="All Purpose Seasoning.webp" alt="All Purpose Seasoning">
+        </div>
+      </div>
+      <div class="story-content">
+        <div class="eyebrow" style="color:var(--gold)">The Heart Behind the Flava</div>
+        <h2>A story grown from <em>love, faith & heritage.</em></h2>
+        <p class="story-p">Faith grew up watching her mother, Kenya, bring love and creativity into every meal. In the kitchen, watching Kenya transform simple ingredients into something magical, a passion was born. That shared love became the foundation of Faithful Flavas — a brand built on <strong>flava and purpose.</strong></p>
+        <div class="story-quote">
+          <p>"Kenya's father — a skilled herbalist — passed down deep knowledge of health and wellness. A legacy that lives on in everything we make."</p>
+          <cite>— Faith, co-founder</cite>
+        </div>
+        <p class="story-p">Drawing from that ancestral knowledge of herbs and healing plants, Faith and Kenya crafted their signature <strong>All-Purpose No Salt Seasoning</strong>. Every bottle carries generations of wisdom — blending heritage, health, and flava into something truly special.</p>
+        <a href="#" class="btn btn-gold" style="align-self:flex-start">Read the Full Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="eyebrow" style="color:var(--gold)">Shop by Category</div>
+      <div class="divider"></div>
+      <h2>Everything made with love</h2>
+    </div>
+    <div class="cats-grid">
+      <a href="#" class="cat-card">
+        <div class="cat-bg"><img src="All Purpose Seasoning.webp" alt="No-Salt Seasonings"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <p class="cat-name">No-Salt Seasonings</p>
+          <span class="cat-cta">Shop now</span>
+        </div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-bg"><img src="Root Revival.webp" alt="DFW Meal Prep & Juices"></div>
+        <div class="cat-overlay"></div>
+        <span class="cat-badge">DFW Only</span>
+        <div class="cat-info">
+          <p class="cat-name">DFW Meal Prep & Juices</p>
+          <span class="cat-cta">Order local</span>
+        </div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-bg"><img src="faithfulflavas.com_collections_apparel.png" alt="Apparel"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <p class="cat-name">Apparel</p>
+          <span class="cat-cta">Shop now</span>
+        </div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-bg"><img src="31 day Wisdom Journal - Hard Copy.webp" alt="Books"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <p class="cat-name">Books</p>
+          <span class="cat-cta">Shop now</span>
+        </div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-bg"><img src="The Pizza & Pumps Experience.webp" alt="Book an Experience"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <p class="cat-name">Book an Experience</p>
+          <span class="cat-cta">View experiences</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT GRID -->
+<section class="pg section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="eyebrow" style="color:var(--gold)">Best Sellers</div>
+      <div class="divider"></div>
+      <h2>Flava for every kitchen</h2>
+    </div>
+    <div class="pg-grid">
+      <div class="pcard">
+        <div class="pcard-img"><img src="All Purpose Seasoning.webp" alt="All Purpose Seasoning"></div>
+        <div class="pcard-body">
+          <p class="pcard-name">All Purpose Seasoning</p>
+          <p class="pcard-price">$12.99 USD</p>
+          <a href="#" class="pcard-btn">View Product</a>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img"><img src="Sweet Mama Pie.webp" alt="Sweet Mama Pie"></div>
+        <div class="pcard-body">
+          <p class="pcard-name">Sweet Mama Pie</p>
+          <p class="pcard-price">$12.99 USD</p>
+          <a href="#" class="pcard-btn">View Product</a>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img"><img src="Wholly Smoke.webp" alt="Wholly Smoke"></div>
+        <div class="pcard-body">
+          <p class="pcard-name">Wholly Smoke</p>
+          <p class="pcard-price">$12.99 USD</p>
+          <a href="#" class="pcard-btn">View Product</a>
+        </div>
+      </div>
+    </div>
+    <div class="pg-footer">
+      <a href="#" class="btn btn-outline btn-lg">Shop All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- NO SALT DIFFERENCE -->
+<section class="nosalt section">
+  <div class="grain"></div>
+  <div class="container">
+    <div class="nosalt-inner">
+      <div class="nosalt-content">
+        <div class="eyebrow" style="color:var(--gold-light)">The No-Salt Difference</div>
+        <h2>Full flavor. <em>Zero salt.</em> All heritage.</h2>
+        <p class="nosalt-p">Most seasonings rely on salt as a crutch. We didn't need one. Kenya's father was a skilled herbalist who knew that real flavor comes from the earth — from roots, herbs, and seeds with centuries of tradition behind them. We built our blends on that foundation.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M12 2c0 0-2 4 0 8s0 12 0 12"/></svg>
+            </div>
+            <p class="pillar-title">Herbalist-Inspired</p>
+            <p class="pillar-desc">Rooted in generations of plant knowledge passed down from Kenya's father.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <p class="pillar-title">Heart-Healthy</p>
+            <p class="pillar-desc">Crafted for people who want bold flavor without the sodium.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12s1-4 4-4 4 4 4 4"/><path d="M9 16s1-2 3-2 3 2 3 2"/></svg>
+            </div>
+            <p class="pillar-title">Bold & Complex</p>
+            <p class="pillar-desc">Layered herbs and spices that actually taste like something.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <p class="pillar-title">No Fillers</p>
+            <p class="pillar-desc">No artificial additives, no anti-caking agents — just real ingredients.</p>
+          </div>
+        </div>
+        <a href="#" class="btn btn-gold" style="align-self:flex-start;margin-top:8px">Try the Difference</a>
+      </div>
+      <div class="nosalt-visual">
+        <img src="All Purpose Seasoning.webp" alt="No-salt seasoning blends">
+        <div class="nosalt-visual-overlay"></div>
+        <div class="nosalt-stat">
+          <div class="stat-num">0g</div>
+          <p class="stat-label">Added sodium. All the flava your body deserves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DFW CALLOUT -->
+<section class="dfw section">
+  <div class="container">
+    <div class="dfw-inner">
+      <div>
+        <div class="dfw-badge">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5.5c0 4-5 7.5-5 7.5S1 9.5 1 5.5a5 5 0 0 1 10 0z"/><circle cx="6" cy="5.5" r="1.8"/></svg>
+          DFW Metroplex Only
+        </div>
+        <h2>Fresh meal prep, delivered to your door — DFW only.</h2>
+        <p class="dfw-p">Our fresh meal prep and cold-pressed juices are made with the same love as everything else — but these are made-to-order and available exclusively to the Dallas–Fort Worth metroplex.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <p class="step-title">Browse the menu</p>
+              <p class="step-desc">Choose your meals and juices from our weekly selection.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <p class="step-title">Place your order</p>
+              <p class="step-desc">Order online — we'll confirm pickup or delivery details.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <p class="step-title">Eat well</p>
+              <p class="step-desc">Receive fresh, flavorful meals ready to fuel your week.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="btn btn-dark btn-lg">Order DFW Meal Prep</a>
+      </div>
+      <div class="dfw-img"><img src="8 mini Sweet Mama Pies.webp" alt="DFW Meal Prep from Faithful Flavas" style="object-position:center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section">
+  <div class="grain"></div>
+  <div class="container">
+    <div class="sec-header">
+      <div class="eyebrow" style="color:var(--gold)">What Our People Say</div>
+      <div class="divider"></div>
+      <h2 style="color:var(--cream)">The flava speaks for itself</h2>
+    </div>
+    <div class="test-grid">
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p class="tquote">This seasoning changed how I cook. No more reaching for the salt shaker — this blend has everything.</p>
+        <div class="tauthor">
+          <div class="tavatar">S</div>
+          <div>
+            <p class="tname">[PLACEHOLDER] Customer</p>
+            <p class="tloc">Dallas, TX</p>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p class="tquote">I've been buying the All Purpose for months. My whole family is hooked. The flavor is unreal.</p>
+        <div class="tauthor">
+          <div class="tavatar">M</div>
+          <div>
+            <p class="tname">[PLACEHOLDER] Customer</p>
+            <p class="tloc">Fort Worth, TX</p>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p class="tquote">I'm on a low-sodium diet and thought I'd have to sacrifice flavor. Faithful Flavas proved me wrong.</p>
+        <div class="tauthor">
+          <div class="tavatar">T</div>
+          <div>
+            <p class="tname">[PLACEHOLDER] Customer</p>
+            <p class="tloc">Arlington, TX</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL SIGNUP -->
+<section class="signup section">
+  <div class="grain"></div>
+  <div class="container">
+    <div class="signup-inner">
+      <div class="eyebrow" style="color:rgba(43,29,26,.6)">Join the Family</div>
+      <h2>Stay in the Flava</h2>
+      <p class="signup-sub">Insider news, product launches, seasonal recipes, and more — straight to your inbox. No spam. Just flava.</p>
+      <div class="email-form">
+        <input type="email" placeholder="Your email address">
+        <button type="button">I'm In</button>
+      </div>
+      <p class="fine">No spam — ever. Unsubscribe any time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Faithful Flavas</div>
+        <p class="footer-tag">Flava with purpose. Heritage in every bottle.<br>Family-grown, faith-driven, DFW-rooted.</p>
+        <div class="socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="10" height="10" rx="3"/><circle cx="7" cy="7" r="2"/><circle cx="9.5" cy="4.5" r=".5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 1H8a3 3 0 0 0-3 3v2H3v3h2v5h3V9h2l1-3H8V4a1 1 0 0 1 1-1h1z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77.07 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 12.67 0V9.08a8.27 8.27 0 0 0 4.84 1.55V7.17a4.85 4.85 0 0 1-1.07-.48z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="fcol-title">Shop</p>
+        <div class="flinks">
+          <a href="#">No-Salt Seasonings</a>
+          <a href="#">DFW Meal Prep & Juices</a>
+          <a href="#">Apparel</a>
+          <a href="#">Books</a>
+          <a href="#">Book an Experience</a>
+        </div>
+      </div>
+      <div>
+        <p class="fcol-title">Info</p>
+        <div class="flinks">
+          <a href="#">Contact Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Shipping Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+      <div>
+        <p class="fcol-title">Stay in the Flava</p>
+        <p style="font-size:.83rem;color:rgba(247,241,230,.55);margin-bottom:0">Insider news, product launches, recipes, and more.</p>
+        <div class="fnews-form">
+          <input type="email" placeholder="Your email">
+          <button type="button">Join</button>
+        </div>
+        <p class="footer-note" style="margin-top:12px">Meal prep & juices are DFW metroplex only.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Faithful Flavas. All rights reserved. Built with love in DFW.</p>
+      <p class="footer-copy">Apple Pay · Shop Pay · PayPal · Visa · Mastercard · Google Pay</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

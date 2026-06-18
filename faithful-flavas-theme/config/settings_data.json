@@ -1,0 +1,10 @@
+{
+  "current": {
+    "color_primary": "#2B1D1A",
+    "color_accent": "#D99A2B",
+    "color_green": "#3B5A3A",
+    "color_background": "#F7F1E6",
+    "include_microdata": true
+  },
+  "presets": {}
+}

@@ -1,0 +1,255 @@
+<style>
+  .no-salt {
+    background: var(--color-green);
+    position: relative;
+    overflow: hidden;
+  }
+  .no-salt::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 100% at 110% 50%, rgba(43,29,26,0.3) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at -10% 50%, rgba(217,154,43,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .no-salt__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .no-salt__inner { grid-template-columns: 1fr 1fr; }
+  }
+  .no-salt__content { display: flex; flex-direction: column; gap: var(--space-5); }
+  .no-salt__content h2 {
+    color: var(--color-cream);
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .no-salt__content h2 em {
+    color: var(--color-gold);
+    font-style: italic;
+  }
+  .no-salt__content p {
+    color: rgba(247,241,230,0.8);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .no-salt__pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  .no-salt__pillar {
+    background: rgba(247,241,230,0.08);
+    border: 1px solid rgba(247,241,230,0.15);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition: background-color var(--transition);
+  }
+  .no-salt__pillar:hover { background: rgba(247,241,230,0.12); }
+  .no-salt__pillar-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .no-salt__pillar-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-cream);
+  }
+  .no-salt__pillar-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(247,241,230,0.65);
+  }
+  .no-salt__visual {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  }
+  .no-salt__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .no-salt__visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59,90,58,0.4) 0%, transparent 60%);
+    mix-blend-mode: multiply;
+  }
+  .no-salt__stat {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    background: rgba(43,29,26,0.85);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid rgba(217,154,43,0.2);
+  }
+  .no-salt__stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-gold);
+    line-height: 1;
+  }
+  .no-salt__stat-label {
+    font-size: 0.8rem;
+    color: rgba(247,241,230,0.7);
+    margin-top: 4px;
+  }
+</style>
+
+<section class="no-salt section-padding" aria-labelledby="no-salt-heading">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="container">
+    <div class="no-salt__inner">
+
+      <div class="no-salt__content" data-animate="fade-right">
+        <span class="eyebrow" style="color: var(--color-gold-light);">{{ section.settings.eyebrow | default: 'The No-Salt Difference' }}</span>
+        <h2 id="no-salt-heading">
+          {{ section.settings.heading | default: 'Full flavor. <em>Zero salt.</em> All heritage.' }}
+        </h2>
+        <p>{{ section.settings.body | default: "Most seasonings rely on salt as a crutch. We didn't need one. Kenya's father was a skilled herbalist who knew that real flavor comes from the earth — from roots, herbs, and seeds with centuries of tradition behind them. We built our blends on that foundation." }}</p>
+
+        <div class="no-salt__pillars">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'pillar' -%}
+              <div class="no-salt__pillar" {{ block.shopify_attributes }}>
+                <div class="no-salt__pillar-icon">{{ block.settings.icon }}</div>
+                <p class="no-salt__pillar-title">{{ block.settings.title }}</p>
+                <p class="no-salt__pillar-desc">{{ block.settings.description }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <a href="{{ section.settings.cta_url | default: '/collections/no-salt-seasonings' }}" class="btn btn-primary" style="align-self:flex-start;">
+          {{ section.settings.cta_text | default: 'Try the Difference' }}
+        </a>
+      </div>
+
+      <div class="no-salt__visual" data-animate="scale" data-delay="200">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 900 }}"
+            alt="{{ section.settings.image.alt | default: 'Faithful Flavas no-salt seasoning blends' }}"
+            width="900"
+            height="1125"
+            loading="lazy"
+          >
+        {%- else -%}
+          <img src="https://placehold.co/900x1125/3B5A3A/D99A2B?text=No+Salt+All+Flavor" alt="No-salt seasoning" width="900" height="1125">
+        {%- endif -%}
+        <div class="no-salt__visual-overlay" aria-hidden="true"></div>
+        {%- if section.settings.stat_number != blank -%}
+          <div class="no-salt__stat">
+            <div class="no-salt__stat-num">{{ section.settings.stat_number }}</div>
+            <p class="no-salt__stat-label">{{ section.settings.stat_label }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "No-Salt difference",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The No-Salt Difference"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Full flavor. Zero salt. All heritage."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Visual image"
+    },
+    {
+      "type": "text",
+      "id": "stat_number",
+      "label": "Stat / highlight number",
+      "default": "0g"
+    },
+    {
+      "type": "text",
+      "id": "stat_label",
+      "label": "Stat label",
+      "default": "Added sodium. All the flava your body deserves."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "Try the Difference"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Emoji icon",
+          "default": "🌿"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Herbalist-Inspired"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Rooted in generations of plant knowledge passed down from Kenya's father."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "No-Salt difference",
+      "blocks": [
+        { "type": "pillar", "settings": { "icon": "🌿", "title": "Herbalist-Inspired", "description": "Rooted in generations of plant knowledge passed down from Kenya's father." } },
+        { "type": "pillar", "settings": { "icon": "❤️", "title": "Heart-Healthy", "description": "Crafted for people who want bold flavor without the sodium." } },
+        { "type": "pillar", "settings": { "icon": "🌶️", "title": "Bold & Complex", "description": "Layered herbs and spices that actually taste like something." } },
+        { "type": "pillar", "settings": { "icon": "✨", "title": "No Fillers", "description": "No artificial additives, no anti-caking agents — just real ingredients." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
